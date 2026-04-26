@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skala impulsywności Barratta (BIS-11)</title>
+  <style>
+    :root {
+      --blue-dark: #24537f;
+      --blue-mid: #dbe7f3;
+      --blue-light: #eef4fa;
+      --border: #a9bfd6;
+      --text: #1f2a37;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 12px 40px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #f5f7fa;
+    }
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #d7e0ea;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      padding: 18px 18px 28px;
+    }
+    .title {
+      margin: 0 0 12px;
+      text-align: center;
+      color: var(--blue-dark);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .intro {
+      background: var(--blue-mid);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 18px;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .answers {
+      text-align: center;
+      font-size: 18px;
+      margin: 4px 0 14px;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+    .answers span {
+      color: #333;
+      font-weight: 400;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .panel {
+      border: 1px solid var(--border);
+      background: var(--blue-light);
+    }
+    .bis-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .bis-table th,
+    .bis-table td {
+      border: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .bis-table thead th {
+      background: var(--blue-dark);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .head-item { width: auto; }
+    .head-num { width: 42px; }
+    .item-text {
+      background: #f7fbff;
+      padding: 10px 10px;
+      font-size: 16px;
+      line-height: 1.28;
+      width: auto;
+    }
+    .choice-cell {
+      text-align: center;
+      width: 42px;
+      background: #fff;
+    }
+    .choice-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 46px;
+      cursor: pointer;
+      position: relative;
+    }
+    .choice-label input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .choice-label span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border: 1px solid #8ba4bf;
+      border-radius: 999px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .choice-label input:checked + span {
+      background: var(--blue-dark);
+      color: #fff;
+      border-color: var(--blue-dark);
+      font-weight: 700;
+    }
+    .source {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #4a5565;
+    }
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 1px solid var(--blue-dark);
+      background: #fff;
+      color: var(--blue-dark);
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #f2f7fc;
+    }
+    .result {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: #f8fbff;
+      font-size: 18px;
+      line-height: 1.45;
+      display: none;
+    }
+    .error {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid #c53030;
+      background: #fff5f5;
+      color: #9b2c2c;
+      font-size: 15px;
+      display: none;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .title { font-size: 28px; }
+      .intro, .answers { font-size: 16px; }
+      .item-text { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1 class="title">Skala impulsywności Barratta (BIS-11)</h1>
+
+    <div class="intro">
+      <strong>Instrukcja:</strong> proszę przeczytać każde zdanie i zaznaczyć jedną odpowiedź.
+      Proszę odpowiadać szczerze i nie zastanawiać się zbyt długo - pierwsza odpowiedź bywa najbardziej trafna.
+    </div>
+
+    <div class="answers">
+      ODPOWIEDZI:
+      <span>1 = rzadko lub nigdy &nbsp; | &nbsp; 2 = czasami &nbsp; | &nbsp; 3 = często &nbsp; | &nbsp; 4 = prawie zawsze lub zawsze</span>
+    </div>
+
+    <form id="bisForm" novalidate>
+      <div class="grid">
+        
+    <div class="panel">
+      <table class="bis-table">
+        <thead>
+          <tr>
+            <th class="head-item">POZYCJA</th>
+            <th class="head-num">1</th>
+            <th class="head-num">2</th>
+            <th class="head-num">3</th>
+            <th class="head-num">4</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="item-text">1. Dokładnie planuję swoje czynności i zadania.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q1" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q1" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q1" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q1" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">2. Działam bez zastanowienia.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q2" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q2" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q2" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q2" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">3. Jestem beztroski/a.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q3" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q3" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q3" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q3" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">4. Mam &quot;gonitwę myśli&quot;.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q4" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q4" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q4" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q4" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">5. Planuję wyjazdy z dużym wyprzedzeniem.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q5" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q5" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q5" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q5" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">6. Kontroluję się.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q6" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q6" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q6" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q6" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">7. Łatwo się koncentruję.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q7" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q7" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q7" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q7" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">8. Systematycznie oszczędzam.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q8" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q8" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q8" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q8" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">9. Mam trudności, aby usiedzieć spokojnie przez dłuższy czas.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q9" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q9" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q9" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q9" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">10. Dokładnie się zastanawiam.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q10" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q10" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q10" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q10" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">11. Dbam o bezpieczeństwo pracy.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q11" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q11" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q11" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q11" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">12. Mówię bez zastanowienia.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q12" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q12" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q12" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q12" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">13. Lubię zastanawiać się nad skomplikowanymi problemami.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q13" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q13" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q13" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q13" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">14. Zmieniam pracę.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q14" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q14" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q14" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q14" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">15. Działam impulsywnie.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q15" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q15" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q15" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q15" value="4"><span>4</span></label></td>
+        </tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+        
+    <div class="panel">
+      <table class="bis-table">
+        <thead>
+          <tr>
+            <th class="head-item">POZYCJA</th>
+            <th class="head-num">1</th>
+            <th class="head-num">2</th>
+            <th class="head-num">3</th>
+            <th class="head-num">4</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="item-text">16. Szybko nudzę się, rozwiązując zadania wymagające myślenia.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q16" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q16" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q16" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q16" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">17. Systematycznie chodzę na badania kontrolne do lekarza lub dentysty.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q17" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q17" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q17" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q17" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">18. Działam pod wpływem chwili.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q18" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q18" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q18" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q18" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">19. Jestem stały/stała w swoich poglądach.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q19" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q19" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q19" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q19" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">20. Zmieniam miejsca zamieszkania.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q20" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q20" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q20" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q20" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">21. Kupuję rzeczy pod wpływem impulsu.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q21" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q21" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q21" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q21" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">22. Kończę to, co zaczynam.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q22" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q22" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q22" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q22" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">23. Chodzę i ruszam się szybko.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q23" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q23" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q23" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q23" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">24. Rozwiązuję problemy na zasadzie prób i błędów.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q24" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q24" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q24" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q24" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">25. Wydaję więcej niż zarabiam.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q25" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q25" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q25" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q25" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">26. Mówię szybko.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q26" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q26" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q26" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q26" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">27. Kiedy się nad czymś zastanawiam, rozpraszają mnie inne myśli.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q27" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q27" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q27" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q27" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">28. Bardziej interesuje mnie teraźniejszość niż przyszłość.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q28" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q28" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q28" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q28" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">29. Niecierpliwię się, słuchając wykładów, wystąpień lub rozmów.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q29" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q29" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q29" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q29" value="4"><span>4</span></label></td>
+        </tr>
+        
+        <tr>
+          <td class="item-text">30. Robię plany na przyszłość.</td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q30" value="1" required><span>1</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q30" value="2"><span>2</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q30" value="3"><span>3</span></label></td>
+          <td class="choice-cell"><label class="choice-label"><input type="radio" name="q30" value="4"><span>4</span></label></td>
+        </tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+      </div>
+
+      <div class="source">Grzesiak M, Beszłej JA, Szechiński M. Skala impulsywności Barratta. Postępy Psychiatrii i Neurologii. 2008;17(1):61-64 (aneks).</div>
+
+      <div class="actions">
+        <button type="button" id="scoreBtn">Pokaż wynik</button>
+        <button type="reset">Wyczyść</button>
+      </div>
+
+      <div id="errorBox" class="error" role="alert"></div>
+      <div id="resultBox" class="result" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    const COUNTED = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 25, 27, 28, 29, 30];
+    const REVERSE = [1, 5, 6, 7, 8, 10, 11, 13, 19, 30];
+
+    function reverseScore(val) {
+      return 5 - val;
+    }
+
+    function interpret(score) {
+      if (score < 60) {
+        return "Wynik zbliżony do średnich grup kontrolnych w badaniach dorosłych. Sam w sobie nie wzmacnia podejrzenia ADHD.";
+      }
+      if (score <= 69) {
+        return "Lekko podwyższona impulsywność. Wynik nieswoisty - może występować zarówno w ADHD, jak i poza ADHD.";
+      }
+      if (score <= 79) {
+        return "Wyraźnie podwyższona impulsywność. Taki zakres jest częsty w badaniach dorosłych z ADHD; wzmacnia zasadność pełnej diagnostyki, jeśli współistnieją objawy od dzieciństwa i aktualne trudności funkcjonalne.";
+      }
+      return "Bardzo wysokie nasilenie impulsywności. Wynik silnie odchylony, ale nadal nieswoisty - podobne wyniki mogą występować także np. w uzależnieniach lub stanach hipomaniakalnych/manii.";
+    }
+
+    function getSelectedValue(n) {
+      const picked = document.querySelector('input[name="q' + n + '"]:checked');
+      return picked ? Number(picked.value) : null;
+    }
+
+    function clearMessages() {
+      const err = document.getElementById('errorBox');
+      const res = document.getElementById('resultBox');
+      err.style.display = 'none';
+      err.textContent = '';
+      res.style.display = 'none';
+      res.textContent = '';
+    }
+
+    document.getElementById('scoreBtn').addEventListener('click', function () {
+      clearMessages();
+
+      const missing = [];
+      for (let i = 1; i <= 30; i++) {
+        if (getSelectedValue(i) === null) missing.push(i);
+      }
+
+      if (missing.length) {
+        const err = document.getElementById('errorBox');
+        err.textContent = "Uzupełnij wszystkie odpowiedzi. Brak odpowiedzi w pozycjach: " + missing.join(", ") + ".";
+        err.style.display = 'block';
+        return;
+      }
+
+      let sum = 0;
+      for (const n of COUNTED) {
+        let v = getSelectedValue(n);
+        if (REVERSE.includes(n)) {
+          v = reverseScore(v);
+        }
+        sum += v;
+      }
+
+      const approx = Math.round((sum / 24) * 30);
+      const text = "BIS-11: wynik - " + approx + " pkt.; interpretacja przesiewowa - " + interpret(approx);
+
+      const res = document.getElementById('resultBox');
+      res.textContent = text;
+      res.style.display = 'block';
+      res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('bisForm').addEventListener('reset', function () {
+      setTimeout(clearMessages, 0);
+    });
+  </script>
+</body>
+</html>
